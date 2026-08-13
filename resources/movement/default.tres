@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MovementData" format=3]
+
+[ext_resource type="Script" path="res://src/data/movement_data.gd" id="1_movement"]
+
+[resource]
+script = ExtResource("1_movement")
+max_speed = 10.0
+ground_accel = 10.0
+ground_friction = 4.0
+stop_speed = 3.0
+air_accel = 10.0
+air_cap = 1.0
+jump_velocity = 4.5

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dm0woawma13cd"]
+
+[ext_resource type="Script" uid="uid://ktl4clyhqrd1" path="res://src/enemy.gd" id="1_7k104"]
+[ext_resource type="Script" uid="uid://bq187w76wxso6" path="res://src/health.gd" id="3_health"]
+[ext_resource type="Texture2D" uid="uid://bmg7wyya4bhtm" path="res://assets/grunt.png" id="4_5uy6h"]
+[ext_resource type="Resource" path="res://resources/enemies/grunt.tres" id="4_grunt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_onrkg"]
+transparency = 3
+alpha_hash_scale = 1.0
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("4_5uy6h")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4gyqm"]
+lightmap_size_hint = Vector2i(12, 12)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_q47l2"]
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1413766725]
+script = ExtResource("1_7k104")
+data = ExtResource("4_grunt")
+
+[node name="Health" type="Node" parent="." unique_id=-1191086152]
+script = ExtResource("3_health")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2093570961]
+transform = Transform3D(-1, 8.742278e-08, -3.821371e-15, 0, -4.371139e-08, -1, -8.742278e-08, -1, 4.371139e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_onrkg")
+mesh = SubResource("PlaneMesh_4gyqm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1407716590]
+shape = SubResource("CapsuleShape3D_q47l2")
+
+[node name="Head" type="Node3D" parent="." unique_id=2140548194]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57683086, 0)
+
+[node name="Target" type="RayCast3D" parent="Head" unique_id=23291226]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.55436885)
+target_position = Vector3(0, 0, -360)

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dqw2djgwfijxj"]
+
+[ext_resource type="Script" uid="uid://4s5322232q48" path="res://src/singletons/HUDContainer.gd" id="1_yqdd3"]
+
+[node name="HUDContainer" type="Node" unique_id=920101373]
+script = ExtResource("1_yqdd3")

@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dexag3omnwfig"]
+
+[ext_resource type="Script" uid="uid://cnnotww2gp20p" path="res://src/ui/pause_ui.gd" id="1_xt3ok"]
+
+[node name="Pause" type="CanvasLayer" unique_id=28948198]
+process_mode = 3
+script = ExtResource("1_xt3ok")
+
+[node name="Control" type="Control" parent="." unique_id=944618359]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=2110279130]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 200
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 200
+
+[node name="VSplitContainer" type="VSplitContainer" parent="Control/MarginContainer" unique_id=1936808981]
+layout_mode = 2
+
+[node name="Continue" type="Button" parent="Control/MarginContainer/VSplitContainer" unique_id=773895398]
+layout_mode = 2
+text = "Continue"
+
+[node name="Exit" type="Button" parent="Control/MarginContainer/VSplitContainer" unique_id=1899380588]
+layout_mode = 2
+text = "Exit"
+
+[connection signal="pressed" from="Control/MarginContainer/VSplitContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Control/MarginContainer/VSplitContainer/Exit" to="." method="_on_exit_pressed"]

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://coof1ejingejw"]
+
+[ext_resource type="Texture2D" uid="uid://ccji1m8h2mi67" path="res://assets/ammo.png" id="1_8affh"]
+[ext_resource type="Script" uid="uid://dsq4tn0tk3jlk" path="res://src/ammo.gd" id="1_oosrp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oosrp"]
+albedo_texture = ExtResource("1_8affh")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_q47l2"]
+lightmap_size_hint = Vector2i(12, 12)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_q47l2"]
+
+[node name="Ammo" type="Area3D" unique_id=1486363075]
+script = ExtResource("1_oosrp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=689457324]
+transform = Transform3D(-4.371139e-08, 1, 0, -1.1924881e-08, -5.2125306e-16, -1, -1, -4.371139e-08, 1.1924881e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_oosrp")
+mesh = SubResource("PlaneMesh_q47l2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=776836996]
+shape = SubResource("CapsuleShape3D_q47l2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

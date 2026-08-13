@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bnf5rrsvy65to"]
+
+[ext_resource type="Script" uid="uid://b50ndt3ntycy8" path="res://src/singletons/UIContainer.gd" id="1_mpst4"]
+[ext_resource type="PackedScene" uid="uid://dexag3omnwfig" path="res://scenes/ui/pause_ui.tscn" id="2_1nii3"]
+
+[node name="UIContainer" type="Node" unique_id=1273304333]
+script = ExtResource("1_mpst4")
+ids = Array[String](["pause_ui"])
+scenes = Array[PackedScene]([ExtResource("2_1nii3")])

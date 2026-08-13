@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://68leuk8imi8m" path="res://src/data/enemy_data.gd" id="1_grunt"]
+
+[resource]
+script = ExtResource("1_grunt")
+id = "grunt"
+display_name = "Grunt"
+speed = 4.0
+max_health = 3
+contact_damage = 1
